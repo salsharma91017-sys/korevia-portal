@@ -14,9 +14,9 @@ What it shows, per module (the 18 modules in Schedule A):
 
 | Role | Who | Can |
 |---|---|---|
-| owner | KoreVia (Sal) | Set status, target dates and test links; manage people. Cannot accept a module. |
-| client | M-Powered Pathways director | Accept a module, request changes, record test results. |
-| tester | Dee's team | Record test results and screenshots. |
+| owner | KoreVia (Sal) | Set status, target dates and test links; manage people; look at Test missions (read only). Cannot accept a module. |
+| client | M-Powered Pathways director | Accept a module, request changes, record test results and Test mission checks. |
+| tester | Dee's team | Record test results, screenshots and Test mission checks. |
 | viewer | anyone else | Read only. Every new login starts here. |
 
 Sign-in is email and password. Acceptance is recorded with the person's name, a typed sign-off and a snapshot of the latest test results, and cannot be edited afterwards.
@@ -87,6 +87,17 @@ Never commit `.env*` files or keys. The service-role key only ever lives in Verc
 ## How CI pushes in
 
 `POST /api/ingest/start` (token in the `Authorization: Bearer` header) saves the guides, cases, change notes and results and returns one-time upload links; the files go straight to private storage; `POST /api/ingest/finish` records them and totals the run. Files are private: the portal signs short-lived links when a page is viewed.
+
+## Test missions
+
+The **Test missions** page (header link, also linked from the home page) is a simpler way to test. Each mission is a goal in one module, or one of the end-to-end journeys at the end. A mission has a handful of checks; each check says what to try and what to look for. A tester presses **Works** or **Problem** on each check, with a note (a note is required for Problem). Every press is saved as a new result, so the history is kept and nothing is overwritten. Progress shows on each mission card, and a mission with any problem shows *Needs attention*.
+
+- Each check lists the detailed cases it covers. "See the detailed steps" links to the module's Test guide tab, already open at that case. The existing Test guide and Results tabs are unchanged.
+- Automatic test results are shown on the check as a badge (passed, failed, partly automatic). They do not tick the check; a person still does.
+- **Retest rule.** A result is saved against the exact wording of the check. If the wording is changed in a later patch, the check shows *Wording changed, please retest*, the old result is kept in the history but no longer counts as done, and the mission cannot show Complete until it is retested.
+- Only the client and tester roles record results. Owner and viewer can read.
+- The missions come from the Pathways repo (`docs/missions`). CI sends them on every run to `POST /api/ingest/missions`, then uploads the printable Word checklist and confirms it with `POST /api/ingest/missions/finish`. Removed checks are removed here; their old results stay in `mission_results`.
+- Set-up: run `supabase/migrations/20261207000007_missions.sql` (migration 7), then deploy. No new environment variables.
 
 ## Not built yet
 

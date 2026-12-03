@@ -1,7 +1,7 @@
 import GuideView from "@/components/GuideView";
 import type { GuideRow, ScreenshotRow } from "@/lib/types";
 
-export default function GuideTab({ guides, shots, urls }: { guides: GuideRow[]; shots: ScreenshotRow[]; urls: Record<string, string> }) {
+export default function GuideTab({ guides, shots, urls, openCode }: { guides: GuideRow[]; shots: ScreenshotRow[]; urls: Record<string, string>; openCode?: string }) {
   if (guides.length === 0) {
     return <p className="panel muted">No test guides have been published for this module yet. They appear here automatically as features are built.</p>;
   }
@@ -14,7 +14,7 @@ export default function GuideTab({ guides, shots, urls }: { guides: GuideRow[]; 
         screen should look like. Do the steps yourself in the UAT site, then record your result under Results.
       </p>
       {guides.map((g) => (
-        <details key={g.feature_code} className="panel" open={guides.length === 1}>
+        <details key={g.feature_code} className="panel" open={guides.length === 1 || g.feature_code === openCode}>
           <summary><span className="mono">{g.feature_code}</span> {g.title}</summary>
           {g.roles && <p className="hint">Who: {g.roles}</p>}
           <GuideView md={g.body_md} shots={byName} />

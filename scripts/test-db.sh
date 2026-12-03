@@ -9,3 +9,6 @@ for f in supabase/migrations/*.sql; do echo "migration $f"; psql "$DATABASE_URL"
 out=$(psql "$DATABASE_URL" -tA -v ON_ERROR_STOP=1 -f supabase/tests/10_portal.sql)
 echo "$out"
 echo "$out" | grep -q "ALL PORTAL DATABASE TESTS PASSED"
+out2=$(psql "$DATABASE_URL" -tA -v ON_ERROR_STOP=1 -f supabase/tests/20_missions.sql)
+echo "$out2"
+echo "$out2" | grep -q "ALL PORTAL MISSIONS TESTS PASSED"

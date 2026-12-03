@@ -17,6 +17,7 @@ export function SiteHeader({ session }: { session: Session }) {
         </div>
         <nav aria-label="Main">
           <Link href="/">Modules</Link>
+          <Link href="/missions">Test missions</Link>
           {session.role === "owner" && <Link href="/team">People</Link>}
         </nav>
         <span className="who">{session.name} &middot; {session.role}</span>

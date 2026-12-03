@@ -42,4 +42,6 @@ export const can = {
   accept: (r: Role) => r === "client",
   requestChanges: (r: Role) => r === "client",
   recordResult: (r: Role) => r === "owner" || r === "client" || r === "tester",
+  /** Test missions: the people who test (Dee and her team) tick the checks. KoreVia and viewers can look. */
+  recordCheck: (r: Role) => r === "client" || r === "tester",
 };

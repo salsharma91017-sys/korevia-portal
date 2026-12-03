@@ -11,7 +11,7 @@ import GuideTab from "./tabs/GuideTab";
 import ResultsTab from "./tabs/ResultsTab";
 import EvidenceTab from "./tabs/EvidenceTab";
 
-type Props = { params: Promise<{ n: string }>; searchParams: Promise<{ tab?: string; ok?: string; error?: string }> };
+type Props = { params: Promise<{ n: string }>; searchParams: Promise<{ tab?: string; ok?: string; error?: string; open?: string }> };
 
 const TABS = [
   ["status", "Status and accept"],
@@ -62,7 +62,7 @@ export default async function ModulePage({ params, searchParams }: Props) {
 
       {tab === "status" && <StatusTab m={m} d={d} session={session} defaultUat={defaultUat} packUrl={d.latest?.pack_path ? urls[d.latest.pack_path] : undefined} />}
       {tab === "scope" && <ScopeTab m={m} features={d.features} />}
-      {tab === "guide" && <GuideTab guides={d.guides} shots={d.shots} urls={urls} />}
+      {tab === "guide" && <GuideTab guides={d.guides} shots={d.shots} urls={urls} openCode={/^F\d\d$/.test(sp.open ?? "") ? sp.open : undefined} />}
       {tab === "results" && <ResultsTab m={m} d={d} urls={urls} session={session} />}
       {tab === "evidence" && <EvidenceTab d={d} urls={urls} />}
     </main>
