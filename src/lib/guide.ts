@@ -45,3 +45,15 @@ export function parseGuide(md: string): Block[] {
 
 /** The case IDs a guide contains, in order (for tests and the CI bundle). */
 export const caseIds = (md: string) => parseGuide(md).flatMap((b) => (b.k === "case" ? [b.id] : []));
+
+/** A guide split into its opening paragraphs and the blocks of each case (the case heading itself is left out). */
+export function splitByCase(blocks: Block[]): { intro: Block[]; cases: Map<string, Block[]> } {
+  const intro: Block[] = [];
+  const cases = new Map<string, Block[]>();
+  let current: Block[] | null = null;
+  for (const b of blocks) {
+    if (b.k === "case") { current = []; cases.set(b.id, current); continue; }
+    (current ?? intro).push(b);
+  }
+  return { intro, cases };
+}

@@ -21,7 +21,7 @@ export default function ScopeTab({ m, features }: { m: ModuleRow; features: Feat
       </div>
       {m.ai_assist && <p className="panel">{m.ai_assist}</p>}
       <p className="hint">
-        Which of these features have been built, and how they are tested, is shown under Test guide and Results as each one is delivered.
+        Which of these features have been built, and how they are tested, is shown under Test as each one is delivered.
         Core and Optional features are all included in the build price; Phase 3 is excluded.
       </p>
     </>

@@ -6,17 +6,16 @@ What it shows, per module (the 18 modules in Schedule A):
 
 - **Status and accept**: Backlog, In development, Ready for review, Accepted; a link to the UAT site; the client's Accept and Request-changes actions; full history.
 - **Scope**: the Schedule A features for the module.
-- **Test guide**: step-by-step test scripts with screenshots, pushed automatically from the Pathways repo.
-- **Results**: automatic test results with screenshots, plus results (with screenshots) recorded by people.
+- **Test**: the module's goals (short missions) on top, then every test case with its step-by-step script, screenshots, automatic result and the results recorded by people, all together. Pushed automatically from the Pathways repo.
 - **Evidence**: acceptance records, change requests, test runs with Word packs, and the change notes (design or scope changes).
 
 ## Who can do what
 
 | Role | Who | Can |
 |---|---|---|
-| owner | KoreVia (Sal) | Set status, target dates and test links; manage people; look at Test missions (read only). Cannot accept a module. |
-| client | M-Powered Pathways director | Accept a module, request changes, record test results and Test mission checks. |
-| tester | Dee's team | Record test results, screenshots and Test mission checks. |
+| owner | KoreVia (Sal) | Set status, target dates and test links; manage people; Cannot accept a module. |
+| client | M-Powered Pathways director | Accept a module, request changes, record test results. |
+| tester | Dee's team | Record test results and screenshots. |
 | viewer | anyone else | Read only. Every new login starts here. |
 
 Sign-in is email and password. Acceptance is recorded with the person's name, a typed sign-off and a snapshot of the latest test results, and cannot be edited afterwards.
@@ -45,7 +44,7 @@ Sign-in is email and password. Acceptance is recorded with the person's name, a 
 ## Day to day
 
 - Building a module: it sits at *In development*. When the automatic tests pass and you are ready, open the module, Status and accept, and choose *Ready for review*. The client then sees the review form.
-- The client tests with the Test guide (and records results under Results), then accepts or requests changes. A change request puts the module back to *In development*; when you resubmit, open requests are marked resolved.
+- The client tests on the Test tab (starting with its goals) and records results there, then accepts or requests changes. A change request puts the module back to *In development*; when you resubmit, open requests are marked resolved.
 - Target dates come from the signed agreement: enter them on each module (the build price is already loaded).
 
 ## Email notifications
@@ -88,16 +87,16 @@ Never commit `.env*` files or keys. The service-role key only ever lives in Verc
 
 `POST /api/ingest/start` (token in the `Authorization: Bearer` header) saves the guides, cases, change notes and results and returns one-time upload links; the files go straight to private storage; `POST /api/ingest/finish` records them and totals the run. Files are private: the portal signs short-lived links when a page is viewed.
 
-## Test missions
+## Test missions (inside the Test tab)
 
-The **Test missions** page (header link, also linked from the home page) is a simpler way to test. Each mission is a goal in one module, or one of the end-to-end journeys at the end. A mission has a handful of checks; each check says what to try and what to look for. A tester presses **Works** or **Problem** on each check, with a note (a note is required for Problem). Every press is saved as a new result, so the history is kept and nothing is overwritten. Progress shows on each mission card, and a mission with any problem shows *Needs attention*.
+Each module has one **Test** tab (it replaces the old Test guide and Results tabs; old links to them open it). At the top are the module's **goals** (missions): a few checks each, with what to try and what to look for. Below are **all the test cases** with their steps, expected result, screenshots, the automatic result, the results people recorded, and the "Record my result" form. The end-to-end journeys are on the **Journeys** page (header link), because they cross modules.
 
-- Each check lists the detailed cases it covers. "See the detailed steps" links to the module's Test guide tab, already open at that case. The existing Test guide and Results tabs are unchanged.
-- Automatic test results are shown on the check as a badge (passed, failed, partly automatic). They do not tick the check; a person still does.
-- **Retest rule.** A result is saved against the exact wording of the check. If the wording is changed in a later patch, the check shows *Wording changed, please retest*, the old result is kept in the history but no longer counts as done, and the mission cannot show Complete until it is retested.
-- Only the client and tester roles record results. Owner and viewer can read.
-- The missions come from the Pathways repo (`docs/missions`). CI sends them on every run to `POST /api/ingest/missions`, then uploads the printable Word checklist and confirms it with `POST /api/ingest/missions/finish`. Removed checks are removed here; their old results stay in `mission_results`.
-- Set-up: run `supabase/migrations/20261207000007_missions.sql` (migration 7), then deploy. No new environment variables.
+- **Missions keep no results of their own.** A check is *Done* when every detailed case it covers has a pass from a person in the normal test results (`manual_results`), *Part done* when some do, and *Problem reported* when the newest result for any covered case is a fail. Results recorded before missions existed (for example Module 1) therefore count straight away.
+- **Works** on a check records a pass for each covered case that does not already have a newest pass (cases already passed are left alone). **Problem** asks which covered case had the problem and needs a note; it records a fail for that case. The result note says which mission check it came from.
+- Only owner, client and tester logins can record (same as Record my result). Viewers can read.
+- A later pass after a fail fixes the check, because the newest result for each case counts. Changing a check's wording in a later patch never loses a result.
+- The missions come from the Pathways repo (`docs/missions`). CI sends them on every run to `POST /api/ingest/missions`, then uploads the printable Word checklist and confirms it with `POST /api/ingest/missions/finish`. Removed checks disappear here; results stay because they belong to the cases.
+- Set-up: run `supabase/migrations/20261207000007_missions.sql` and then `20261207000008_missions_use_test_results.sql` (both safe to run again; the second removes an unused table from an earlier version). Then deploy. No new environment variables.
 
 ## Not built yet
 

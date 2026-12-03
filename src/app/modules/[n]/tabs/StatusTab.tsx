@@ -63,7 +63,7 @@ export default function StatusTab({ m, d, session, defaultUat, packUrl }: { m: M
       {can.accept(session.role) && m.status === "ready_for_review" && (
         <div className="panel accent">
           <h3>Your review</h3>
-          <p>Test the module using the Test guide, then accept it or ask for changes. Accepting confirms it meets the scope in Schedule A{isPaid(m) ? ". This module is already paid for, so accepting it does not trigger an invoice." : ` and falls due for payment (${fmtMoney(m.amount_cents)}).`}</p>
+          <p>Test the module on the Test tab, then accept it or ask for changes. Accepting confirms it meets the scope in Schedule A{isPaid(m) ? ". This module is already paid for, so accepting it does not trigger an invoice." : ` and falls due for payment (${fmtMoney(m.amount_cents)}).`}</p>
           <form action={acceptModule}>
             <input type="hidden" name="n" value={m.n} />
             <label className="inline"><input type="checkbox" name="confirm" /> This module meets the agreed scope</label>

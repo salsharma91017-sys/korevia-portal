@@ -1,4 +1,4 @@
-import { parseGuide, type Inline } from "@/lib/guide";
+import { parseGuide, type Block, type Inline } from "@/lib/guide";
 
 function Inl({ parts }: { parts: Inline[] }) {
   return (
@@ -12,7 +12,11 @@ function Inl({ parts }: { parts: Inline[] }) {
 
 /** Renders a feature guide. `shots` maps a screenshot name to a (signed) image address, when one exists. */
 export default function GuideView({ md, shots }: { md: string; shots: Record<string, string> }) {
-  const blocks = parseGuide(md);
+  return <GuideBlocks blocks={parseGuide(md)} shots={shots} />;
+}
+
+/** Renders already-parsed guide blocks (used to show one case at a time). */
+export function GuideBlocks({ blocks, shots }: { blocks: Block[]; shots: Record<string, string> }) {
   return (
     <div className="guide">
       {blocks.map((b, i) => {

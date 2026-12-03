@@ -18,7 +18,7 @@ export default async function Home() {
       <h1>M-Powered Pathways build</h1>
       <p className="lead">Progress, test results and acceptance for each of the 18 modules in Schedule A.</p>
 
-      <p className="hint" style={{ marginTop: 0 }}>Testing the system? Start with the <Link href="/missions">Test missions</Link>: short goals, a few checks each.</p>
+      <p className="hint" style={{ marginTop: 0 }}>Testing the system? Open a module&apos;s Test tab and start with its goals, or try the <Link href="/journeys">whole journeys</Link>.</p>
 
       <div className="stats">
         {STATUS_ORDER.map((s) => (

@@ -229,40 +229,39 @@ td form { display: inline; } td button { margin: 0; padding: .3rem .7rem; }
 @media (prefers-reduced-motion: reduce) { .agent *, .agent-bob, .agent-dance, .agent-eyes, .agent-light, .agent-core, .agent-arm-l, .agent-arm-r, .agent-foot-l, .agent-foot-r { animation: none !important; } }
 @media (max-width: 40rem) { .agent-bubble { display: none; } }
 
-/* Test missions ------------------------------------------------------------------------------ */
+/* Test missions and the Test tab ---------------------------------------------------------------- */
 .small { font-size: .85rem; }
-.mgroup { margin: 2rem 0 .75rem; font-size: 1.15rem; }
-.mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
-.mcard { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; color: inherit; text-decoration: none; }
-.mcard:hover, .mcard:focus-visible { border-color: var(--kv-teal); }
-.mcard h3 { margin: .35rem 0 .25rem; font-size: 1.05rem; }
-.mcard p { margin: .25rem 0; }
+.tsec { margin: 1.8rem 0 .4rem; font-size: 1.2rem; }
+.mission h3 { margin: 0; font-size: 1.05rem; }
 .mbar { display: flex; height: .5rem; border-radius: 999px; background: var(--line); overflow: hidden; margin: .6rem 0 .25rem; }
 .mbar .ok { background: #2e9d5b; } .mbar .bad { background: #d6483f; }
 .pill.mstat-not_started { color: var(--muted); }
 .pill.mstat-in_progress { background: #fff3cd; color: #5a4300; border-color: #f0d98a; }
 .pill.mstat-needs_attention, .pill.mchk-problem { background: #fbdcd9; color: #7a1913; border-color: #eba9a4; }
-.pill.mstat-complete, .pill.mchk-works { background: #d9f2e1; color: #11512a; border-color: #a6d8b6; }
+.pill.mstat-complete, .pill.mchk-done { background: #d9f2e1; color: #11512a; border-color: #a6d8b6; }
 .pill.mchk-todo { color: var(--muted); }
-.pill.mchk-retest { background: #d6e8ff; color: #0d2a4d; border-color: #a7c8f2; }
-.mfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .75rem; margin: 0 0 .5rem; }
-.mfacts dt { font-size: .8rem; color: var(--muted); } .mfacts dd { margin: 0; font-weight: 600; }
-.mchecks { list-style: none; padding: 0; margin: 1.25rem 0; display: grid; gap: 1rem; }
-.mcheck { background: var(--card); border: 1px solid var(--line); border-left-width: 5px; border-radius: 12px; padding: 1rem 1.2rem; scroll-margin-top: 5rem; }
-.mcheck h2 { margin: 0; font-size: 1.05rem; }
-.mcheck p { margin: .5rem 0; }
-.mcheck.st-works { border-left-color: #2e9d5b; } .mcheck.st-problem { border-left-color: #d6483f; } .mcheck.st-retest { border-left-color: #3b82d6; }
-.mcheck details { margin: .5rem 0; } .mcheck summary { cursor: pointer; color: var(--link); }
-.check-form { margin-top: .75rem; }
+.pill.mchk-partial { background: #d6e8ff; color: #0d2a4d; border-color: #a7c8f2; }
+.mission-checks summary { cursor: pointer; margin-top: .6rem; color: var(--link); }
+.mchecks { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .8rem; }
+.mcheck { background: var(--bg); border: 1px solid var(--line); border-left-width: 5px; border-radius: 10px; padding: .8rem 1rem; scroll-margin-top: 5rem; }
+.mcheck h4 { margin: 0; font-size: 1rem; }
+.mcheck p { margin: .4rem 0; }
+.mcheck.st-done { border-left-color: #2e9d5b; } .mcheck.st-problem { border-left-color: #d6483f; } .mcheck.st-partial { border-left-color: #3b82d6; }
+.chip { display: inline-block; border: 1px solid var(--line); border-radius: 8px; padding: .05rem .5rem; margin: .1rem .25rem .1rem 0; font-size: .8rem; background: var(--card); }
+.chip.pass { border-color: #a6d8b6; } .chip.fail { border-color: #eba9a4; }
+.check-form { margin-top: .6rem; }
 .check-form label { display: block; font-size: .85rem; margin-bottom: .25rem; }
 .check-form textarea { min-height: 3.5rem; }
+.pick { border: 1px solid var(--line); border-radius: 8px; margin: .5rem 0 0; padding: .4rem .7rem; }
+.pick label { display: block; margin: .2rem 0; }
 button.mk { margin: 0; }
 button.mk.works { background: #2e9d5b; color: #fff; border-color: #2e9d5b; }
 button.mk.problem { background: #d6483f; color: #fff; border-color: #d6483f; }
-button.mk.on { outline: 2px solid currentColor; outline-offset: 2px; }
+.case-card { margin: .6rem 0; scroll-margin-top: 5rem; }
+.pill-wrap { font-size: .8rem; color: var(--muted); white-space: nowrap; }
 @media (prefers-color-scheme: dark) {
   .pill.mstat-in_progress { background: #3b3000; color: #ffe08a; border-color: #5a4a00; }
   .pill.mstat-needs_attention, .pill.mchk-problem { background: #451a17; color: #ffc4be; border-color: #7a2a24; }
-  .pill.mstat-complete, .pill.mchk-works { background: #12361f; color: #a8e6bd; border-color: #245a38; }
-  .pill.mchk-retest { background: #12304f; color: #bcdcff; border-color: #24517f; }
+  .pill.mstat-complete, .pill.mchk-done { background: #12361f; color: #a8e6bd; border-color: #245a38; }
+  .pill.mchk-partial { background: #12304f; color: #bcdcff; border-color: #24517f; }
 }

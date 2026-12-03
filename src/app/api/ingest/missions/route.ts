@@ -88,7 +88,7 @@ export async function POST(request: Request) {
   const env = publicEnv();
   return NextResponse.json({
     ok: true, missions: b.missions.length, checks,
-    note: reworded > 0 ? `${reworded} check${reworded === 1 ? "" : "s"} reworded, flagged for retest` : undefined,
+    note: reworded > 0 ? `${reworded} check${reworded === 1 ? "" : "s"} reworded` : undefined,
     uploadBase: `${env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/upload/sign/${BUCKET}/`,
     apiKey: env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     pack,
